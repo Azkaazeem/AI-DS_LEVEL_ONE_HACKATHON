@@ -81,6 +81,12 @@ def apply_theme(dark_mood: bool) -> dict:
     st.markdown(
         f"""
         <style>
+        :root, .stApp {{
+            --text-color: {palette['text']};
+            --background-color: {palette['bg']};
+            --secondary-background-color: {palette['sidebar']};
+            --primary-color: {palette['accent']};
+        }}
         .stApp {{
             background-color: {palette['bg']};
             color: {palette['text']};
@@ -96,11 +102,17 @@ def apply_theme(dark_mood: bool) -> dict:
         section[data-testid="stSidebar"] > div:first-child {{
             padding: 1.5rem 1.25rem !important;
         }}
-        section[data-testid="stSidebar"] * {{
+        section[data-testid="stSidebar"] h1,
+        section[data-testid="stSidebar"] h2,
+        section[data-testid="stSidebar"] h3,
+        section[data-testid="stSidebar"] p,
+        section[data-testid="stSidebar"] span,
+        section[data-testid="stSidebar"] label,
+        section[data-testid="stSidebar"] div[data-testid="stMarkdownContainer"] {{
             color: {palette['text']} !important;
         }}
-        section[data-testid="stSidebar"] .stToggle,
-        section[data-testid="stSidebar"] .stRadio {{
+        section[data-testid="stSidebar"] div[data-testid="stCheckbox"],
+        section[data-testid="stSidebar"] div[data-testid="stRadio"] {{
             background-color: {palette['card']};
             border: 1px solid {palette['border']};
             border-radius: 12px;
@@ -108,11 +120,15 @@ def apply_theme(dark_mood: bool) -> dict:
             margin-top: 10px;
             margin-bottom: 14px;
         }}
-        section[data-testid="stSidebar"] label[data-baseweb="checkbox"] {{
-            background: transparent !important;
-            padding: 4px 0 !important;
+        section[data-testid="stSidebar"] label[data-baseweb="checkbox"],
+        section[data-testid="stSidebar"] label[data-baseweb="checkbox"]:hover,
+        section[data-testid="stSidebar"] label[data-baseweb="checkbox"]:focus-within,
+        section[data-testid="stSidebar"] div[data-testid="stCheckbox"] div[data-testid="stMarkdownContainer"],
+        section[data-testid="stSidebar"] div[data-testid="stCheckbox"] div[data-testid="stMarkdownContainer"] * {{
+            background-color: transparent !important;
+            color: {palette['text']} !important;
         }}
-        section[data-testid="stSidebar"] .stRadio div[role="radiogroup"] {{
+        section[data-testid="stSidebar"] div[data-testid="stRadio"] div[role="radiogroup"] {{
             gap: 10px;
             margin-top: 6px;
         }}
@@ -229,9 +245,9 @@ def render_kpi_card(col, label: str, value: str, note: str) -> None:
 def main() -> None:
     # Sidebar controls: Mood Toggle + Language Toggle (Material Icons only)
     st.sidebar.markdown("### :material/palette: Theme & Settings")
-    st.sidebar.markdown("<div style='height: 6px;'></div>", unsafe_allow_html=True)
-    dark_mood = st.sidebar.toggle(":material/dark_mode: Dark Mode", value=False)
-    st.sidebar.markdown("<div style='height: 6px;'></div>", unsafe_allow_html=True)
+    is_dark_now = st.session_state.get("dark_mood", False)
+    mood_label = ":material/dark_mode: Dark Mode" if is_dark_now else ":material/light_mode: Light Mode"
+    dark_mood = st.sidebar.toggle(mood_label, key="dark_mood")
     lang = st.sidebar.radio(":material/translate: Zaban / Language", ["Roman Urdu + English", "English Only"])
     use_ru = lang == "Roman Urdu + English"
 
