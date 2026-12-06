@@ -1,0 +1,14 @@
+dataset,cleaning_step,issues_before,issues_after,fixed_count,action_taken
+customers,Standardize area names,41,0,41,"Trimmed spaces, fixed casing, restored hyphens"
+customers,Standardize city names,31,0,31,Mapped 'KHI' and variants to 'Karachi'
+customers,Remove duplicate customer IDs,25,0,25,"Dropped duplicate customer_id rows, keeping first record"
+customers,Handle missing emails,40,0,40,Replaced missing emails with placeholder 'not_provided@sahulat.pk'
+customers,Validate signup_date format,0,0,0,Standardized dates to YYYY-MM-DD
+bookings,Remove duplicate booking IDs,60,0,60,Dropped duplicate booking_id rows
+bookings,Remove orphan customer IDs,25,0,25,"Removed bookings with invalid customer_id (e.g., C99999)"
+bookings,Standardize mixed booked_at dates,398,0,398,Parsed DD/MM/YYYY HH:MM and ISO timestamps to YYYY-MM-DD HH:MM:SS
+bookings,Standardize booking status casing,80,0,80,Normalized lowercase statuses to canonical Title Case
+bookings,Fix missing/negative/extreme prices,177,0,177,"Imputed NaN, -1, and 9999999 prices using service_id median"
+payments,Standardize payment method names,50,0,50,Normalized 'jazz cash' and casing variants to 'JazzCash'
+payments,Convert text PKR amounts to numeric,30,0,30,Extracted digits from strings like '1570 PKR' into integer column
+payments,Check duplicate payment IDs,0,0,0,Verified and deduplicated payment_id column
